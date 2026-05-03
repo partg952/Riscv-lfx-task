@@ -87,6 +87,34 @@ Tier 1 prints:
 - extension summary with example mnemonic
 - instructions that appear in more than one extension
 
+Sample output:
+
+```text
+$ npm start -- --tier tier1
+
+> riscv-lfx-task@1.0.0 start
+> node index.js --tier tier1
+
+Total instructions: 1188
+Total extension tags: 114
+
+Extension summary:
+
+rv32_c | 1 instructions | e.g. c_jal
+rv32_c_f | 4 instructions | e.g. c_flw
+rv32_d_zfa | 2 instructions | e.g. fmvh_x_d
+rv32_zk | 10 instructions | e.g. aes32dsi
+rv32_zkn | 10 instructions | e.g. aes32dsi
+rv32_zknd | 2 instructions | e.g. aes32dsi
+rv32_zkne | 2 instructions | e.g. aes32esi
+rv32_zknh | 6 instructions | e.g. sha512sig0h
+rv64_a | 11 instructions | e.g. amoadd_d
+rv64_c | 10 instructions | e.g. c_addiw
+rv64_d | 6 instructions | e.g. fcvt_d_l
+rv64_f | 4 instructions | e.g. fcvt_l_s
+...
+```
+
 It also generates:
 
 ```text
@@ -102,6 +130,51 @@ Tier 2 prints:
 - matched extension count
 - extensions found in `instr_dict.json` but not in the ISA manual
 - extensions found in the ISA manual but not in `instr_dict.json`
+
+Sample output:
+
+```text
+$ npm start -- --tier tier2
+
+> riscv-lfx-task@1.0.0 start
+> node index.js --tier tier2
+
+Tier 2 cross-reference:
+
+Matched: 55
+JSON only: 22
+Manual only: 88
+
+In instr_dict.json but not mentioned in the ISA manual:
+
+S (rv_s)
+Sdext (rv_sdext)
+Smrnmi (rv_smrnmi)
+Ssctr (rv_ssctr)
+Svinval (rv_svinval, rv_svinval_h)
+System (rv_system)
+U (rv_u)
+Zbp (rv64_zbp, rv_zbp)
+Zibi (rv_zibi)
+Zicbo (rv_zicbo)
+...
+
+Mentioned in the ISA manual but not present in instr_dict.json:
+
+B
+E
+G
+N
+P
+RV32E
+RV32I
+RV64E
+Sh
+Shmno
+Sm
+Sm1p13
+...
+```
 
 ## Notes
 
