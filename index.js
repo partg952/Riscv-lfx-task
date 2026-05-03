@@ -9,7 +9,7 @@ import { runTier2 } from './tiers/tier2.js';
 
 const rawData = fs.readFileSync('./sample_data/instr_dict.json', 'utf8');
 const instrDict = JSON.parse(rawData);
-const manualDir = './sample_data/riscv-isa-manual/src';
+const manualDir = './sample_data/riscv-isa-manual';
 
 const program = new Command();
 
